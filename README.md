@@ -15,10 +15,10 @@ Without headers
 raw image - 4 bytes per pixel 1024x1024 will be 4mb
 
 gpi-block
-    start color -   1 byte
-    step depth-     1 byte
-    step width      2 byte
-    gradient length -    2 byte
+    step width        2 byte
+    gradient length - 2 byte
+    start color -     1 byte
+    step depth-       1 byte
 
 
     main.c -- Main window

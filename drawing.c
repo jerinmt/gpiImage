@@ -1,4 +1,6 @@
 #include <stdint.h>
+#include <stdio.h>
+#include <stdbool.h>
 #include "drawing.h"
 
 typedef enum {
@@ -25,9 +27,30 @@ static inline void draw_gradient(uint16_t x, uint16_t y, int8_t stepValue, uint1
 
 void draw_pixels(void) {
     //access the file
-    //check file format
-    //read the file block by block
-    //call draw_gradient on 4 channels in each block
+    FILE *fp = fopen("trial.gpi", "rb");
+    if (fp == NULL) {
+        perror("Failed to open file");
+        return;
+    }
+    bool validFile = false;
+    unsigned char buf[1020];
+    size_t n;
+    while ((n = fread(buf, 1, sizeof(buf), fp)) > 0) {
+        /* Process n bytes in buf */
+        if(!validFile) {
+            //Check the file format if true set validFile to true else break the loop
+        }
+        //read the file struct by struct of 6 bytes
+        //call draw_gradient on 4 channels in each block
+    }
+
+    if (ferror(fp)) {
+        perror("Error while reading binary file");
+    }
+
+    fclose(fp);
+    
+    
     for(int i =0; i < HEIGHT; i++) {
         int x = HEIGHT/3;
         int y = x *2;
