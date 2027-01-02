@@ -14,28 +14,32 @@ Development Phases
 Without headers
 raw image - 4 bytes per pixel 1024x1024 will be 4mb
 
+    main.c -- Main window
+    drawing.c -- displaying gpi file
+    convert.c -- convert bmp/jpg/png/webp to gpi and store in file
+
 gpi-block
+    rowNumber         2 byte
     step width        2 byte
     gradient length - 2 byte
     start color -     1 byte
     step depth-       1 byte
 
-
-    main.c -- Main window
-    drawing.c -- displaying gpi file
-    convert.c -- convert bmp/jpg/png/webp to gpi and store in file
-
-
-
 HEADER
-file signature:     5   4GPI4
-file size:          5          
-width:              2
-height:             2
-a channel count:    4
-r channel count:    4
-g channel count:    4
-b channel count:    4
+file signature:     4   GPI1
+file size:          4   bytes (File size in bytes)
+width:              2   bytes (Number of pixels)
+height:             2   bytes (Number of pixels)
+a channel count:    4   bytes (number of a channel blocks)
+r channel count:    4   bytes (number of r channel blocks)
+g channel count:    4   bytes (number of g channel blocks)
+b channel count:    4   bytes (number of b channel blocks)
+Reserve             4   bytes
 
+BODY
+a blocks
+r blocks 
+g blocks
+b blocks
 
-TAIL                ENDGPI
+TAIL              8 bytes  STOPGPI1

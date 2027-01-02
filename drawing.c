@@ -27,6 +27,7 @@ static inline void draw_gradient(uint16_t x, uint16_t y, int8_t stepValue, uint1
 
 void draw_pixels(void) {
     //access the file
+    //Rewrite if needed
     FILE *fp = fopen("trial.gpi", "rb");
     if (fp == NULL) {
         perror("Failed to open file");
@@ -36,7 +37,6 @@ void draw_pixels(void) {
     unsigned char buf[1020];
     size_t n;
     while ((n = fread(buf, 1, sizeof(buf), fp)) > 0) {
-        /* Process n bytes in buf */
         if(!validFile) {
             //Check the file format if true set validFile to true else break the loop
         }
@@ -44,7 +44,7 @@ void draw_pixels(void) {
         //call draw_gradient on 4 channels in each block
     }
 
-    if (ferror(fp)) {
+    if (ferror(fp)|| !validFile) {
         perror("Error while reading binary file");
     }
 
